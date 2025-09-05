@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5025 Broadway Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>5025 Broadway Library</h1>
+            <p>Organization fit for purpose</p>
+        </header>
+
+        <!-- Main Navigation -->
+        <div class="main-nav">
+            <button id="search-view-btn" class="nav-btn active">Search Books</button>
+            <button id="add-book-btn" class="nav-btn">Add Book</button>
+            <button id="manage-authors-btn" class="nav-btn">Manage Authors</button>
+            <button id="manage-publishers-btn" class="nav-btn">Manage Publishers</button>
+            <button id="browse-books-btn" class="nav-btn">Browse All Books</button>
+        </div>
+
+        <!-- Search View -->
+        <div id="search-view" class="view active">
+            <h2>Search Books</h2>
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Search books, authors, publishers...">
+                <button id="search-submit">Search</button>
+            </div>
+            <div id="search-results"></div>
+        </div>
+
+        <!-- Browse All Books View -->
+        <div id="browse-view" class="view">
+            <h2>All Books</h2>
+            <div id="books-container">
+                <div id="book-list"></div>
+            </div>
+        </div>
+
+        <!-- Add Book View -->
+        <div id="add-book-view" class="view">
+            <h2>Add New Book</h2>
+            <form id="book-form">
+                <div class="form-group">
+                    <label for="book-title">Title *</label>
+                    <input type="text" id="book-title" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-lcc">LCC Number *</label>
+                    <input type="text" id="book-lcc" name="lcc_number" required placeholder="e.g., D321.T52">
+                </div>
+
+                <div class="form-group">
+                    <label for="book-year">Publication Year</label>
+                    <input type="number" id="book-year" name="publication_year" min="0" max="2026">
+                </div>
+
+                <div class="form-group">
+                    <label for="book-status">Reading Status</label>
+                    <select id="book-status" name="reading_status">
+                        <option value="unread">Unread</option>
+                        <option value="reading">Currently Reading</option>
+                        <option value="read">Read</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-publisher">Publisher</label>
+                    <select id="book-publisher" name="publisher_id">
+                        <option value="">Select a publisher...</option>
+                    </select>
+                    <button type="button" id="quick-add-publisher" class="quick-add-btn">+ Add New Publisher</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Authors</label>
+                    <div id="authors-section">
+                        <div class="author-entry">
+                            <select name="author_id" class="author-select">
+                                <option value="">Select an author...</option>
+                            </select>
+                            <select name="author_role" class="role-select">
+                                <option value="author">Author</option>
+                                <option value="editor">Editor</option>
+                                <option value="translator">Translator</option>
+                            </select>
+                            <button type="button" class="remove-author" style="display: none;">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-another-author">+ Add Another Author</button>
+                    <button type="button" id="quick-add-author" class="quick-add-btn">+ Add New Author</button>
+                </div>
+
+                <button type="submit" id="submit-book">Add Book</button>
+                <button type="button" id="cancel-book">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Manage Authors View -->
+        <div id="authors-view" class="view">
+            <h2>Manage Authors</h2>
+            
+            <div class="add-form">
+                <h3>Add New Author</h3>
+                <form id="author-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author-first">First Name *</label>
+                            <input type="text" id="author-first" name="first_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="author-last">Last Name *</label>
+                            <input type="text" id="author-last" name="last_name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-bio">Biography</label>
+                        <textarea id="author-bio" name="bio" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="author-birth-year">Birth Year</label>
+                        <input type="number" id="author-birth-year" name="birth_year" min="1000" max="2024">
+                    </div>
+                    <button type="submit">Add Author</button>
+                </form>
+            </div>
+
+            <div class="existing-items">
+                <h3>Existing Authors</h3>
+                <div id="authors-list"></div>
+            </div>
+        </div>
+
+        <!-- Manage Publishers View -->
+        <div id="publishers-view" class="view">
+            <h2>Manage Publishers</h2>
+            
+            <div class="add-form">
+                <h3>Add New Publisher</h3>
+                <form id="publisher-form">
+                    <div class="form-group">
+                        <label for="publisher-name">Publisher Name *</label>
+                        <input type="text" id="publisher-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="publisher-location">Location</label>
+                        <input type="text" id="publisher-location" name="location" placeholder="e.g., New York, NY">
+                    </div>
+                    <div class="form-group">
+                        <label for="publisher-founded">Founded Year</label>
+                        <input type="number" id="publisher-founded" name="founded_year" min="1000" max="2024">
+                    </div>
+                    <button type="submit">Add Publisher</button>
+                </form>
+            </div>
+
+            <div class="existing-items">
+                <h3>Existing Publishers</h3>
+                <div id="publishers-list"></div>
+            </div>
+        </div>
+
+        <!-- Book Details Modal -->
+        <div id="book-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="book-details"></div>
+            </div>
+        </div>
+
+        <!-- Quick Add Modals -->
+        <div id="quick-author-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Quick Add Author</h3>
+                <form id="quick-author-form">
+                    <div class="form-group">
+                        <label for="quick-author-first">First Name *</label>
+                        <input type="text" id="quick-author-first" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-author-last">Last Name *</label>
+                        <input type="text" id="quick-author-last" name="last_name" required>
+                    </div>
+                    <button type="submit">Add Author</button>
+                    <button type="button" class="cancel-modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="quick-publisher-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Quick Add Publisher</h3>
+                <form id="quick-publisher-form">
+                    <div class="form-group">
+                        <label for="quick-publisher-name">Publisher Name *</label>
+                        <input type="text" id="quick-publisher-name" name="name" required>
+                    </div>
+                    <button type="submit">Add Publisher</button>
+                    <button type="button" class="cancel-modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
